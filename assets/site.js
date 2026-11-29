@@ -91,7 +91,7 @@ const MEGA = `<div class="mega" id="mega"><div class="mega-in">${MENU.map(col =>
     <div class="rv-top"><span></span><span class="rv-tag">Kathmandu</span></div>
     <div class="rv-mid"><p class="rv-k">A new Jungle. is on its way</p><h1 class="rv-h">Something new is <span class="hl">growing</span>.</h1>
       <div class="rv-c" id="rvc" aria-live="off"></div></div>
-    <div class="rv-bot"><a href="https://instagram.com/jungledesigns" target="_blank" rel="noopener">Instagram @jungledesigns</a></div></div>`);
+    <div class="rv-bot"><a href="https://www.instagram.com/jungle.design/" target="_blank" rel="noopener">Instagram @jungle.design</a></div></div>`);
   const el = document.getElementById('rvc'), p = n => String(n).padStart(2, '0');
   const unit = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
   const tick = () => { const ms = END - Date.now(); if (ms <= 0) { clearInterval(iv); html.classList.remove('rv-lock'); document.getElementById('rv').classList.add('rv-out'); setTimeout(() => document.getElementById('rv')?.remove(), 1200); return; }
@@ -113,7 +113,7 @@ document.body.insertAdjacentHTML('beforeend', `
   <div class="foot">
     <div><img class="foot-logo" src="assets/logo-light.svg" alt="Jungle." width="740" height="224"><small>A design-led creative agency.<br>Where ideas grow.</small></div>
     <div><span class="label">Site</span><a href="/work">Work</a><a href="/services">Services</a><a href="/contact">Contact</a></div>
-    <div><span class="label">Follow</span><a href="https://instagram.com/jungledesigns">Instagram</a><a href="https://designbyjungle.com">designbyjungle.com</a></div>
+    <div><span class="label">Follow</span><a href="https://www.instagram.com/jungle.design/">Instagram</a><a href="https://designbyjungle.com">designbyjungle.com</a></div>
     <div><span class="label">Say hello</span><small>© 2026 Jungle.</small></div>
   </div></footer>`);
 { const m = $('main') || $('.ph'); if (m && !m.id) m.id = 'main'; }
