@@ -107,7 +107,7 @@ document.body.insertAdjacentHTML('afterbegin', `
     <a href="/work" data-p="work">Work</a><a href="/services" data-p="services">Services</a><a href="/why" data-p="why">Studio</a>
     <a href="/contact" data-p="contact">Contact</a><a class="btn" href="/contact">Start a project</a></div></nav>`);
 document.body.insertAdjacentHTML('beforeend', `
-<footer class="cta">${page === 'contact' || page === 'home' ? '' : `
+<footer class="cta">${page === 'contact' || page === 'home' || page === 'project' ? '' : `
   <p class="cta-line reveal">Where ideas grow<span class="dot">.</span></p>
   <div class="cta-row"><a class="btn" href="/contact">Start a project <span aria-hidden="true">→</span></a></div>`}
   <div class="foot">
@@ -304,28 +304,42 @@ if (page === 'work') {
 }
 
 if (page === 'project') {
+  // Case study: full-screen opener, intro with tags, then images placed by shape (wide = full width, tall = side-by-side pairs).
   const slug = new URLSearchParams(location.search).get('p');
   const i = Math.max(0, PROJECTS.findIndex(p => p.slug === slug));
-  const p = PROJECTS[i], nx = PROJECTS[(i + 1) % PROJECTS.length];
+  const p = PROJECTS[i], real = PROJECTS.filter(x => x.img), ri = real.indexOf(p);
+  const nexts = [1, 2].map(k => real[(Math.max(ri, 0) + k) % real.length]).filter(x => x && x !== p);
   document.title = `${p.title} | Jungle.`;
-  const alt = ['a1', 'a2', 'a3', 'a4', 'a5', 'a7', 'a8', 'a9'].filter(a => a !== p.art);
-  const g = n => `<div class="g reveal">${p.gallery && p.gallery[n] ? `<div class="art">${pic(p.gallery[n], `${p.title}, image ${n + 1}`)}</div>` : art({ ...p, img: null, art: alt[(i + n) % alt.length] })}</div>`;
-  const nG = p.gallery && p.gallery.length ? p.gallery.length : 5;
+  const dim = src => (typeof DIMS !== 'undefined' && DIMS[String(src).split('?')[0]]) || [4, 3];
+  const wide = src => { const [w, h] = dim(src); return w / h > 1.15; };
+  const im = (src, n) => pic(src, `${p.title}, image ${n}`);
+  const tags = a => a.map(t => `<span>${t}</span>`).join('');
+  // build image rows
+  const gal = (p.gallery || []).slice(), rows = []; let tall = [];
+  gal.forEach(src => { if (wide(src)) rows.push({ t: 'w', s: [src] }); else { tall.push(src); if (tall.length === 2) { rows.push({ t: 'p', s: tall }); tall = []; } } });
+  if (tall.length) rows.push({ t: 'c', s: tall });
+  // lead image: first wide row goes full-bleed straight after the intro
+  const li = rows.findIndex(r => r.t === 'w'), lead = li > -1 ? rows.splice(li, 1)[0] : null;
+  let n = 1;
+  const row = r => r.t === 'w' ? `<figure class="cx-w reveal">${im(r.s[0], ++n)}</figure>`
+    : r.t === 'p' ? `<div class="cx-p">${r.s.map(x => `<figure class="reveal">${im(x, ++n)}</figure>`).join('')}</div>`
+    : `<figure class="cx-c reveal">${im(r.s[0], ++n)}</figure>`;
+  const mid = Math.ceil(rows.length / 2);
+  const heroWide = p.img && wide(p.img);
   $('#cs').innerHTML = `
-  <header class="ph"><h1 class="x words">${hl(p.title)}</h1></header>
-  <div class="cs-hero${p.img ? ' real' : ''}">${p.img ? `<div class="blur" style="background-image:url('${p.img}')"></div>${pic(p.img, p.title, true)}` : art(p)}</div>
-  <div class="facts">
-    <div><span>Client</span>${p.client}</div><div><span>Industry</span>${sector(p)}</div>
-    <div><span>Year</span>${p.year}</div><div><span>What we made</span>${p.scope.join(', ')}</div></div>
-  <div class="pad sec" style="padding-top:clamp(48px,6vw,96px)">
-    <div class="split rule reveal"><span class="label">The brief</span><p class="quote">${p.brief}</p></div>
-    <div class="split rule reveal"><span class="label">The idea</span><p class="idea">${p.idea}</p></div>
-  </div>
-  <div class="gallery${p.gallery && p.gallery.length ? ' real' : ''}">${[...Array(nG).keys()].map(g).join('')}</div>
-  <div class="pad sec"><div class="split reveal"><span class="label">The result</span><p class="quote">${p.result}</p></div></div>
-  <a class="next" href="/project?p=${nx.slug}"><span class="label">Next project</span><span class="x">${nx.title}</span></a>`;
-  $$('#cs h1.x, #cs .next .x').forEach(h => { h.innerHTML += '<span class="dot">.</span>'; });
-  $$('#cs .words').forEach(h => { let k = 0; h.innerHTML = h.innerHTML.replace(/(<span class="dot">.*?<\/span>)|(<span class="hl">.*?<\/span>)|([^\s<]+)/g, (m, d, hl, w) => d || `<span class="wd" style="--i:${k++}">${hl || w}</span>`); h.classList.add('rise'); });
+  <header class="cx-hero${heroWide ? ' full' : ''}">${p.img ? (heroWide ? pic(p.img, p.title, true) : `<div class="blur" style="background-image:url('${p.img}')"></div>${pic(p.img, p.title, true)}`) : art(p)}</header>
+  <section class="cx-intro pad">
+    <div class="cx-txt"><h1 class="cx-name">${p.title}</h1><h2 class="cx-big">${p.brief}</h2><p>${p.idea}</p></div>
+    <aside class="cx-meta"><div><span class="label">Client</span><p>${p.client}</p></div><div><span class="label">Industry</span><div class="cx-tags">${tags([sector(p)])}</div></div>
+      <div><span class="label">What we made</span><div class="cx-tags">${tags(p.scope)}</div></div><div><span class="label">Year</span><p>${p.year}</p></div></aside>
+  </section>
+  ${lead ? `<figure class="cx-bleed reveal">${im(lead.s[0], 1)}</figure>` : ''}
+  <div class="cx-flow">${rows.slice(0, mid).map(row).join('')}
+    ${rows.length ? `<section class="cx-note pad reveal"><h3>The result</h3><p>${p.result}</p></section>` : ''}
+    ${rows.slice(mid).map(row).join('')}</div>
+  ${!rows.length ? `<section class="cx-note pad reveal"><h3>The result</h3><p>${p.result}</p></section>` : ''}
+  <section class="cx-cta on-green pad"><h2>Got an idea that needs <span class="hl">room</span>?</h2><a class="btn" href="/contact">Start a project <span aria-hidden="true">→</span></a></section>
+  <section class="cx-next pad"><h2>What’s next?</h2><div class="cx-nx">${nexts.map(x => `<a href="/project?p=${x.slug}"><div class="cx-nim">${pic(x.img, x.title)}</div><h3>${x.title}</h3><p>${x.brief}</p></a>`).join('')}</div></section>`;
 }
 
 // ── The Clearing (notes from the studio)
