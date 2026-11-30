@@ -2,14 +2,14 @@
    Colour  Mint White #E7F5ED + White are the calm grounds · Graphite #1C1E1C is ink and the dark ground
            Mint #7AF17A and Lavender #BC87FF are accents, strongest when rare.
            Mint and Lavender only ever carry Graphite text. Never Mint or Lavender text on white.
-   Type    General Sans: Light, Regular, Medium only (never bold, never italic).
-           Hedvig Letters Serif highlights one phrase per headline, same size as the words around it.
+   Type    Jungle Sans: Light, Regular, Medium only (never bold, never italic).
+           Jungle Serif highlights one phrase per headline, same size as the words around it.
    Rules   Headlines in sentence case, left aligned, set tight (leading 1.0-1.05). Body leading 1.5.
            Buttons are Graphite with White text (Mint on Graphite). Links are Graphite and underlined.
            Gradients are for hero moments only (G08 Clearing). Everyday layouts stay flat.
    ──────────────────────────────────────────────────────────────── */
-@font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Variable.woff2) format("woff2");font-weight:200 700;font-style:normal;font-display:swap}
-@font-face{font-family:"Hedvig Letters Serif";src:url(fonts/HedvigLettersSerif-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Jungle Sans";src:url(fonts/JungleSans-Variable.woff2) format("woff2");font-weight:200 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Jungle Serif";src:url(fonts/JungleSerif-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 
 :root{
   --graphite:#1C1E1C; --mint:#7AF17A; --lav:#BC87FF; --mw:#E7F5ED; --white:#FFFFFF;
@@ -41,7 +41,7 @@
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--mw);-webkit-text-size-adjust:100%;scroll-padding-top:96px;color-scheme:light;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--fg);font:400 var(--t-body)/1.5 "General Sans",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--fg);font:400 var(--t-body)/1.5 "Jungle Sans",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 [hidden]{display:none!important}
@@ -51,15 +51,15 @@ h1,h2,h3{scroll-margin-top:96px}
 b,strong{font-weight:500}
 
 /* type roles: Display and statements Regular · headlines, labels, captions Medium */
-.x{font-family:"General Sans",sans-serif;font-weight:400;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
-.w{font-family:"General Sans",sans-serif;font-weight:500;line-height:1.1;letter-spacing:-.01em}
-.v,.out{font-family:"General Sans",sans-serif;font-weight:400;line-height:1.2}
-.n{font-family:"General Sans",sans-serif;font-weight:500;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.label{font:500 var(--t-label)/1.4 "General Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.x{font-family:"Jungle Sans",sans-serif;font-weight:400;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.w{font-family:"Jungle Sans",sans-serif;font-weight:500;line-height:1.1;letter-spacing:-.01em}
+.v,.out{font-family:"Jungle Sans",sans-serif;font-weight:400;line-height:1.2}
+.n{font-family:"Jungle Sans",sans-serif;font-weight:500;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.label{font:500 var(--t-label)/1.4 "Jungle Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .lead{font-size:var(--t-lead);line-height:1.45;color:var(--fg2);max-width:46ch}
 .muted{color:var(--fg2)}
 /* the highlight: one phrase per headline, same size, never body copy, captions or buttons */
-.hl{font-family:"Hedvig Letters Serif",Georgia,serif;font-weight:400;letter-spacing:0}
+.hl{font-family:"Jungle Serif",Georgia,serif;font-weight:400;letter-spacing:0}
 
 /* the full stop: Graphite on light grounds, Mint on Graphite */
 .dot{color:var(--dot);display:inline-block}
@@ -75,7 +75,7 @@ b,strong{font-weight:500}
 
 /* tag: a flat Mint label (replaces the old tilted sticker) */
 .sticker{position:absolute;z-index:3;display:inline-block;padding:8px 14px;border-radius:99px;background:var(--mint);color:var(--graphite);
-  font:500 13px/1 "General Sans",sans-serif;white-space:nowrap}
+  font:500 13px/1 "Jungle Sans",sans-serif;white-space:nowrap}
 .sticker.g{background:var(--mw)}
 
 /* links in running text: Graphite, underlined */
@@ -86,9 +86,9 @@ b,strong{font-weight:500}
    .btn        primary   : Graphite with White text · Mint with Graphite text on Graphite
    .btn.btn-2  secondary : outline in the surface's text colour
    .chip                 : filters and tags only (never a call to action)
-   One size everywhere: 44px tall, 20px sides, 15px General Sans Medium.   */
+   One size everywhere: 44px tall, 20px sides, 15px Jungle Sans Medium.   */
 .btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border:1px solid var(--graphite);border-radius:99px;background:var(--graphite);color:var(--white);
-  font:500 15px/1 "General Sans",sans-serif;cursor:pointer;white-space:nowrap;transition:transform .3s var(--ease),gap .3s var(--ease),background .3s,border-color .3s}
+  font:500 15px/1 "Jungle Sans",sans-serif;cursor:pointer;white-space:nowrap;transition:transform .3s var(--ease),gap .3s var(--ease),background .3s,border-color .3s}
 .btn:hover{gap:16px}
 .btn:active{transform:scale(.97)}
 .dk .btn,.cta .btn{background:var(--mint);color:var(--graphite);border-color:var(--mint)}
@@ -97,7 +97,7 @@ b,strong{font-weight:500}
 .btn.btn-2:hover{border-color:var(--fg)}
 .dk .btn.btn-2,.cta .btn.btn-2{background:transparent;color:var(--fg);border-color:var(--line-2)}
 .chip{position:relative;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border:1px solid var(--line-2);border-radius:99px;background:none;color:inherit;
-  font:400 14px/1 "General Sans",sans-serif;cursor:pointer;white-space:nowrap;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s}
+  font:400 14px/1 "Jungle Sans",sans-serif;cursor:pointer;white-space:nowrap;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s}
 .chip:hover{border-color:var(--fg)}
 .chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .chip sup{font-size:11px;color:var(--fg2);margin-left:2px} .chip.on sup{color:inherit;opacity:.7}
@@ -121,12 +121,12 @@ nav .logo svg{height:40px;width:auto;display:block;flex:none}
 nav .logo .d{fill:var(--mint)}
 /* on the gradient hero use the one-colour Graphite logo (guide p.41) */
 body[data-page=home] nav:not(.scrolled):not(.open):not(.mega-open) .logo .d{fill:var(--graphite)}
-nav .links{display:flex;align-items:center;gap:32px;font:500 15px/1 "General Sans",sans-serif}
+nav .links{display:flex;align-items:center;gap:32px;font:500 15px/1 "Jungle Sans",sans-serif}
 nav .links a{position:relative;color:var(--graphite);transition:opacity .3s}
 nav .links a:hover{opacity:.62}
 nav .links .btn{height:44px;color:var(--white)}
 nav .links .btn:hover{opacity:1}
-nav .menu{display:none;background:none;border:0;color:var(--graphite);font:500 15px "General Sans",sans-serif;cursor:pointer;height:44px;padding:0 4px}
+nav .menu{display:none;background:none;border:0;color:var(--graphite);font:500 15px "Jungle Sans",sans-serif;cursor:pointer;height:44px;padding:0 4px}
 /* current page: a small Graphite dot beside the item */
 nav .links a[data-p],nav .mega-btn{position:relative}
 nav .links a[data-p]::after,nav .mega-btn::after{content:"";position:absolute;left:-14px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--graphite);transform:scale(0);transition:transform .35s var(--bounce),opacity .3s}
@@ -135,9 +135,9 @@ nav .links a.cur::after,nav .mega-btn.cur::after{transform:scale(1)}
   nav{height:64px}
   nav .links{position:fixed;top:64px;left:0;right:0;height:calc(100dvh - 64px);flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;padding:32px var(--gut);background:var(--mw);overflow-y:auto;
     transform:translateY(-120%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
-  nav .links a{font:400 clamp(40px,12vw,56px)/1.15 "General Sans",sans-serif}
+  nav .links a{font:400 clamp(40px,12vw,56px)/1.15 "Jungle Sans",sans-serif}
   nav .links a[data-p]::after,nav .mega-btn::after{display:none}
-  nav .links .btn{margin-top:24px;font:500 16px "General Sans",sans-serif;height:56px;color:var(--white)}
+  nav .links .btn{margin-top:24px;font:500 16px "Jungle Sans",sans-serif;height:56px;color:var(--white)}
   nav.open .links{transform:none;visibility:visible;transition:transform .5s var(--ease)}
   nav .menu{display:block}
 }
@@ -162,7 +162,7 @@ nav .links a.cur::after,nav .mega-btn.cur::after{transform:scale(1)}
 .card .meta .n{font-size:15px;color:var(--fg2)}
 /* hover: a flat Mint panel rises with the label */
 .card .thumb::after{content:"View project";position:absolute;inset:auto 0 0 0;height:64px;display:flex;align-items:flex-end;padding:0 20px 18px;
-  background:var(--mint);color:var(--graphite);font:500 15px "General Sans",sans-serif;clip-path:inset(100% 0 0 0);transition:clip-path .45s var(--ease)}
+  background:var(--mint);color:var(--graphite);font:500 15px "Jungle Sans",sans-serif;clip-path:inset(100% 0 0 0);transition:clip-path .45s var(--ease)}
 .card:hover .thumb::after,.card:focus-visible .thumb::after{clip-path:inset(0)}
 
 /* list view */
@@ -181,14 +181,14 @@ nav .links a.cur::after,nav .mega-btn.cur::after{transform:scale(1)}
 /* artwork: real images, or typographic placeholders in brand colours */
 .art{position:absolute;inset:0;overflow:hidden}
 .art img{width:100%;height:100%;object-fit:cover;object-position:center top}
-.art b{font-family:"General Sans",sans-serif;font-weight:400;letter-spacing:-.03em;line-height:.92}
+.art b{font-family:"Jungle Sans",sans-serif;font-weight:400;letter-spacing:-.03em;line-height:.92}
 .a1,.a4,.a7{background:var(--white);color:var(--graphite)} .a2,.a5,.a8{background:var(--graphite);color:var(--mw)} .a3,.a6,.a9{background:var(--mint);color:var(--graphite)}
 .art[class*=" a"] b{position:absolute;left:8%;bottom:8%;right:8%;font-size:clamp(40px,5vw,88px)}
 .a6 b{white-space:nowrap;font-size:clamp(32px,3.4vw,56px)!important;overflow:hidden}
 .a6 .out{font-family:inherit}
 
 /* statement */
-.say{font:400 clamp(28px,3.6vw,60px)/1.12 "General Sans",sans-serif;letter-spacing:-.02em;max-width:24ch;text-wrap:balance}
+.say{font:400 clamp(28px,3.6vw,60px)/1.12 "Jungle Sans",sans-serif;letter-spacing:-.02em;max-width:24ch;text-wrap:balance}
 
 /* two-col blocks */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;padding-block:48px}
@@ -213,7 +213,7 @@ nav .links a.cur::after,nav .mega-btn.cur::after{transform:scale(1)}
 /* FAQ */
 details{border-top:1px solid var(--line);padding:24px 0}
 details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;display:flex;justify-content:space-between;gap:24px;cursor:pointer;font:400 clamp(20px,1.8vw,30px)/1.2 "General Sans",sans-serif;letter-spacing:-.01em}
+summary{list-style:none;display:flex;justify-content:space-between;gap:24px;cursor:pointer;font:400 clamp(20px,1.8vw,30px)/1.2 "Jungle Sans",sans-serif;letter-spacing:-.01em}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:18px;height:18px;margin-top:.25em;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transition:transform .35s var(--ease)}
 details[open] summary::after{transform:rotate(45deg)}
@@ -227,7 +227,7 @@ details p{max-width:62ch;margin-top:14px;color:var(--fg2)}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:40px var(--gut);font-size:15px}
 .facts span{display:block;margin-bottom:8px;color:var(--fg2)}
 @media(max-width:760px){.facts{grid-template-columns:1fr 1fr}}
-.quote{font:400 clamp(24px,2.8vw,44px)/1.18 "General Sans",sans-serif;letter-spacing:-.015em;max-width:30ch;text-wrap:pretty}
+.quote{font:400 clamp(24px,2.8vw,44px)/1.18 "Jungle Sans",sans-serif;letter-spacing:-.015em;max-width:30ch;text-wrap:pretty}
 .idea{font-size:var(--t-lead);line-height:1.45;max-width:52ch}
 .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;padding:0 var(--gut)}
 .gallery .g{position:relative;overflow:hidden;border-radius:var(--r)}
@@ -250,7 +250,7 @@ details p{max-width:62ch;margin-top:14px;color:var(--fg2)}
 /* form */
 form{display:grid;gap:40px;max-width:1100px}
 .field label,.field>.label{display:block;margin-bottom:10px;color:var(--fg2)}
-.field input,.field textarea,.field select{width:100%;background:none;border:0;border-bottom:1px solid var(--line-2);color:var(--fg);font:400 clamp(20px,1.8vw,28px)/1.3 "General Sans",sans-serif;padding:10px 0;outline:none;border-radius:0;transition:border-color .3s}
+.field input,.field textarea,.field select{width:100%;background:none;border:0;border-bottom:1px solid var(--line-2);color:var(--fg);font:400 clamp(20px,1.8vw,28px)/1.3 "Jungle Sans",sans-serif;padding:10px 0;outline:none;border-radius:0;transition:border-color .3s}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--fg)}
 .field textarea{min-height:140px;resize:vertical}
 .field input::placeholder,.field textarea::placeholder{color:var(--fg2);opacity:.8}
@@ -265,7 +265,7 @@ form{display:grid;gap:40px;max-width:1100px}
 
 /* footer: Graphite, reversed wordmark */
 .cta{padding:clamp(88px,10vw,160px) var(--gut) 40px}
-.cta-line{font:400 var(--t-title)/1.02 "General Sans",sans-serif;letter-spacing:-.025em;max-width:13ch;text-wrap:balance}
+.cta-line{font:400 var(--t-title)/1.02 "Jungle Sans",sans-serif;letter-spacing:-.025em;max-width:13ch;text-wrap:balance}
 .cta-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:40px}
 .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-top:clamp(80px,10vw,160px);padding-top:32px;border-top:1px solid var(--line);font-size:15px}
 .foot .label{color:var(--fg2);margin-bottom:14px;display:block}
@@ -311,7 +311,7 @@ body.preloading{overflow:hidden}
   opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s .3s;max-height:calc(100dvh - 72px);overflow:auto}
 .has-mega.open .mega{opacity:1;visibility:visible;transform:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .mega-in{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,56px);padding:32px var(--gut) 40px;max-width:1600px;margin:0 auto}
-.mh{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;font:500 16px/1 "General Sans",sans-serif;margin-bottom:14px;transition:transform .3s var(--ease)}
+.mh{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;font:500 16px/1 "Jungle Sans",sans-serif;margin-bottom:14px;transition:transform .3s var(--ease)}
 .mh:hover{transform:translateY(-2px)}
 .mh-g{background:var(--mint);color:var(--graphite)} .mh-i{background:var(--graphite);color:var(--mint)} .mh-m{background:var(--lav);color:var(--graphite)} .mh-p{background:var(--mw);color:var(--graphite)}
 .mcol ul{list-style:none;margin-bottom:28px}
@@ -331,7 +331,7 @@ nav .mega a:hover{opacity:1}
 nav .mega .mh-g,nav .mega .mh-m,nav .mega .mh-p{color:var(--graphite)} nav .mega .mh-i{color:var(--mint)}
 @media(max-width:760px){
   .has-mega{width:100%}
-  nav .links .mega-btn{font:400 clamp(40px,12vw,56px)/1.15 "General Sans",sans-serif}
+  nav .links .mega-btn{font:400 clamp(40px,12vw,56px)/1.15 "Jungle Sans",sans-serif}
   .mega-btn svg{width:28px;height:28px}
   .mega{position:static;max-height:0;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;background:none;color:var(--graphite);overflow:hidden;transition:max-height .5s var(--ease)}
   .has-mega.open .mega{max-height:2000px}
@@ -367,7 +367,7 @@ body[data-page=work] .wk-top{padding-top:96px}
 .reel .r4{grid-column:5;grid-row:1} .reel .r5{grid-column:2;grid-row:2} .reel .r6{grid-column:3;grid-row:2} .reel .r7{grid-column:5;grid-row:2}
 .reel span:nth-child(n+9){display:none}
 @keyframes rin{from{opacity:0;transform:scale(.94)}}
-.wk-state{max-width:34ch;margin:clamp(64px,8vw,120px) auto;text-align:center;font:400 clamp(22px,2.4vw,38px)/1.25 "General Sans",sans-serif;letter-spacing:-.015em}
+.wk-state{max-width:34ch;margin:clamp(64px,8vw,120px) auto;text-align:center;font:400 clamp(22px,2.4vw,38px)/1.25 "Jungle Sans",sans-serif;letter-spacing:-.015em}
 .wk-trust{text-align:center;color:var(--fg2)}
 body[data-page=work] .logos{padding:28px 0 clamp(56px,7vw,96px);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);overflow:hidden}
 body[data-page=work] .logo-track{display:flex;gap:40px;width:max-content;animation:slide 40s linear infinite}
@@ -379,7 +379,7 @@ body[data-page=work] .logo-track{display:flex;gap:40px;width:max-content;animati
 .t2-cap{position:absolute;left:0;right:0;bottom:0;padding:44px clamp(20px,3vw,44px) clamp(20px,2.6vw,36px);background:var(--mint);color:var(--graphite);
   clip-path:inset(100% 0 0 0);transition:clip-path .55s var(--ease)}
 .t2-cap h2{font-size:clamp(26px,3vw,52px);display:flex;align-items:center;gap:12px}
-.t2-cap h2 span{font-family:"General Sans",sans-serif;font-size:.6em;transition:transform .4s var(--bounce)}
+.t2-cap h2 span{font-family:"Jungle Sans",sans-serif;font-size:.6em;transition:transform .4s var(--bounce)}
 .tile2:hover .t2-cap h2 span{transform:rotate(90deg)}
 .t2-cap p{font-size:14px;opacity:.78;margin-top:8px}
 .tile2:hover .t2-cap,.tile2:focus-visible .t2-cap{clip-path:inset(0)}
@@ -417,7 +417,7 @@ body[data-page=work] .logo-track{display:flex;gap:40px;width:max-content;animati
 .note.big .nm{aspect-ratio:16/11}
 .note .nm img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .note:hover .nm img{transform:scale(1.05)}
-.ntag{position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:99px;background:var(--mint);color:var(--graphite);font:500 12px "General Sans",sans-serif}
+.ntag{position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:99px;background:var(--mint);color:var(--graphite);font:500 12px "Jungle Sans",sans-serif}
 .note .nb{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .note h3{font-size:clamp(20px,1.6vw,28px)}
 .note.big h3{font-size:clamp(24px,2.2vw,36px)}
